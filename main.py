@@ -2,6 +2,7 @@ import socket
 import json
 import random
 from datetime import datetime, date
+number=0 #don't change this, only in the config
 
 def varint(number):
     if number < 128:
@@ -11,6 +12,11 @@ def varint(number):
         bytes2=number // 128
         return bytes([bytes1, bytes2])
 
+#-----------
+config=1
+# 0 to make it random
+# 1 to make it in a order each one
+#-----------
 ss = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 ss.bind(("0.0.0.0", 25565))
@@ -28,7 +34,13 @@ while True:
 
 
  if datos[datos[0]] == 1:
-  number=random.randint(1, 49)
+  if config == 0:
+   number=random.randint(1, 49)
+  elif config == 1:
+     if number > 48:
+        number = 0
+     else:
+        number+= 1
   phantom={
       "version": {"name": "26.3", "protocol": 777},
       "players": {
